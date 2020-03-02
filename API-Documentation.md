@@ -23,7 +23,7 @@ Login with the same input you provided during the Register call, you will receiv
 
 `GET: /api/Quotes/LatestPrice/{Symbol}`
 
-Retrieve the latest bid price for a equity or ETF, for example to get the latest price for Apple stock it would be GET /api/Quotes/LatestPrice/AAPL. You will receive a response with the symbol name, price, timestamp, and source:
+Retrieve the latest bid or quote price for a equity or ETF, for example to get the latest price for Apple stock it would be GET /api/Quotes/LatestPrice/AAPL. You will receive a response with the symbol name, price, timestamp, and source:
 
 > {
 >     "symbol": "AAPL",
@@ -31,6 +31,10 @@ Retrieve the latest bid price for a equity or ETF, for example to get the latest
 >     "timestamp": "2020-03-01T21:44:39.5219259-06:00",
 >     "source": "Alpha Vantage Global Quote"
 > }
+
+### IMPORTANT NOTE
+
+Two data providers are used to deliver quote data that is used both for displaying equity and ETF data and also for executing trades. The best bid price offered on IEX is used as the first preference for a quote, falling back to Alpha Vantage's Global Quote in the event that IEX TOPS data is unavailable. Due to the variation in data that is being pulled in from the two sources, you may see fluctuations in accuracy compared to real-time pricing.
 
 ## Trading API
 `POST: /api/Trade/Execute`
