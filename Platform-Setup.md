@@ -1,0 +1,13 @@
+# Requirements
+* Windows Server 2016+ or Windows 10 w/ IIS enabled
+* Visual Studio 2019 w/ .NET Core 3.1 SDK installed
+* Microsoft SQL Server 2017+ (All versions supported, including Express)
+* ASP .NET Core 3.1 Hosting Bundle (https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.2-windows-hosting-bundle-installer)
+
+# Setup
+1. Clone PMUnifiedAPI and open it in VS. Open the TokenHelper.cs file found under Helpers and change the secret key to your own randomly generated secret key string. Rebuild in Release mode and publish to a new folder.
+2. Using SQL Server Management Studio, create a new database with the name "PseudoMarketsDB" and run the CREATE table scrips found in the DBScripts folder, modifying the target DB name with your DB in the USE statement.
+3. Once the tables have been created, create a new Site under IIS. You'll need to create a new directory for it to run from. Once the site has been created, change the .NET CLR type to 'Unmanaged' under App Pools. Detailed instructions on how to do this are listed here: https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-3.1
+4. You'll need to grant permissions to your new App Pool to access SQL Server. To do this, you need to create a new user for your SQL Server instance using SQL Server Management Studio. Right click on the Logins folder under Security and select "New Login". From here, you need to set the Login name to the IIS App Pool name (IIS APPPOOL\{App_Pool_Name}. In my instance, it's set to IIS APPPOOL\PseudoMarketsApp. Grant applicable permissions under 'Server Roles' then hit OK to save. 
+5. Almost done! You need to set the connection string in the appsettings.json file in your published folder to point to our new DB. The format will be something like this: "SERVER=HostName\SQLEXPRESS;Database=PseudoMarketsDB;Integrated Security=True;Connection Timeout=30". You'll need to replace HostName with your server's hostname and SQLEXPRESS with your applicable SQL Server version or instance name. 
+6. Finally, copy the contents of your published folder into the directory you created for the IIS site. The app will startup and all functionality should be operational. 
