@@ -32,9 +32,13 @@ Retrieve the latest bid or quote price for a equity or ETF, for example to get t
 >     "source": "Alpha Vantage Global Quote"
 > }
 
+`GET: api/Quotes/SmartQuote/{Symbol}`
+
+Retrieve the best price across multiple sources to simulate optimized order routing. We use data from IEX TOPS (best bid price), Alpha Vantage Global Quote, and Twelve Data Time Series (latest closing price). The data is returned in the exact same format as LatestQuote. This endpoint is used internally by the Trade API to fetch the best quoted price for trade execution.
+
 ### IMPORTANT NOTE
 
-Two data providers are used to deliver quote data that is used both for displaying equity and ETF data and also for executing trades. The best bid price offered on IEX is used as the first preference for a quote, falling back to Alpha Vantage's Global Quote in the event that IEX TOPS data is unavailable. Due to the variation in data that is being pulled in from the two sources, you may see fluctuations in accuracy compared to real-time pricing.
+Multiple data providers are used across the Quote APIs. For LatestPrice, IEX TOPS best bid price is the preferred data source during intra-day trading and quote lookup, whereas Twelve Data is the fall back for after hours and in the event that IEX TOPS is unavailable during the day. The SmartQuote endpoint gets the best price across multiple sources, so far we are using IEX, Alpha Vantage, and Twelve Data with the possibility that more sources will be added in the future to simulate an optimized order route to difference market makers during trade execution via the Trade API. 
 
 ## Trading API
 `POST: /api/Trade/Execute`
