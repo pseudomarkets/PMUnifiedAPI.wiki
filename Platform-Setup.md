@@ -1,3 +1,6 @@
+# Linux Support
+***Support for Linux has been verified with the launch of https://app2.pseudomarkets.live, our second official hosted instance which is running on a CentOS 8 server. Updated instructions for Linux deployment will be provided soon for Red Hat Enterprise Linux 8 and CentOS 8.***
+
 # Requirements
 * Windows Server 2016+ or Windows 10 w/ IIS enabled
 * Visual Studio 2019 w/ .NET Core 3.1 SDK installed
