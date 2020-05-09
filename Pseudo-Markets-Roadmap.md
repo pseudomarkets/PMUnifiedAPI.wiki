@@ -4,10 +4,11 @@ The ultimate goal of Pseudo Markets is to provide a realistic trading experience
 * User and account creation and management
 * Equity, ETF, and index quotes from multiple providers
 * Basic trade execution with order book (BUY and SELL at market price)
+* SHORT SELL trades
 
 ## What we are looking to implement in the near future
 * Stop orders, Limit orders, Stop-Limit orders
-* SHORT SELL trades
+* Migrate data provider API calls from inline to library based, starting with implementing our home grown Twelve Data library known as TwelveDataSharp
 * Multiple cost basis methods for SELLs
 
 ## What we are looking to implement in the long term
