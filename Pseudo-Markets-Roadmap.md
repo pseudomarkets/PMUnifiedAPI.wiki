@@ -3,8 +3,9 @@ The ultimate goal of Pseudo Markets is to provide a realistic trading experience
 ## What we have today
 * User and account creation and management
 * Equity, ETF, and index quotes from multiple providers
-* Basic trade execution with order book (BUY and SELL at market price)
-* SHORT SELL trades
+* Basic trade execution with order book (BUY, SELL, and SHORT SELL at market price)
+* Stock split service
+* Data synchronization across multiple instances of the Unified API
 
 ## What we are looking to implement in the near future
 * Stop orders, Limit orders, Stop-Limit orders
