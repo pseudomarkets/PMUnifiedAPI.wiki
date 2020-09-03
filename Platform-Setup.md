@@ -8,6 +8,7 @@
 * ASP .NET Core 3.1 Hosting Bundle (https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.2-windows-hosting-bundle-installer)
 
 # Setup
+***Updated setup instructions are coming soon***
 1. Clone PMUnifiedAPI and open it in VS. Open the TokenHelper.cs file found under Helpers and change the secret key to your own randomly generated secret key string. Rebuild in Release mode and publish to a new folder.
 2. Using SQL Server Management Studio, create a new database with the name "PseudoMarketsDB" and run the CREATE table scrips found in the DBScripts folder, modifying the target DB name with your DB in the USE statement.
 3. Once the tables have been created, create a new Site under IIS. You'll need to create a new directory for it to run from. Once the site has been created, change the .NET CLR type to 'Unmanaged' under App Pools. Detailed instructions on how to do this are listed here: https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-3.1
